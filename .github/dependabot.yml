@@ -1,0 +1,74 @@
+# Dependabot version 2. Weekly checks on Monday morning, Australia/Brisbane.
+# Security updates are independent of this file and still open their own PRs.
+# Grouping below applies to version updates only, so security PRs stay separate.
+version: 2
+updates:
+  # Root package.json. There is currently no lockfile and no declared
+  # dependencies; this entry covers npm packages if they are added later.
+  # server/ and public/ have no package.json or lockfile of their own.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: Australia/Brisbane
+    open-pull-requests-limit: 5
+    groups:
+      npm-minor-patch:
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
+
+  # Base image in the root Dockerfile (currently node:24-alpine).
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: Australia/Brisbane
+    open-pull-requests-limit: 5
+    groups:
+      docker-minor-patch:
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
+
+  # Images in compose.yaml (frolf and the optional Cloudflare Tunnel).
+  - package-ecosystem: docker-compose
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: Australia/Brisbane
+    open-pull-requests-limit: 5
+    groups:
+      compose-minor-patch:
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
+
+  # Actions used by .github/workflows.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: Australia/Brisbane
+    open-pull-requests-limit: 5
+    groups:
+      actions-minor-patch:
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
